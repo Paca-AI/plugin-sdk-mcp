@@ -151,8 +151,19 @@ interface PluginMCPEntry {
     args: Record<string, unknown>,
     context: PluginMCPContext,
   ): Promise<PluginToolResult>;
+
+  // Optional: contribute additional text to the response of ANY core tool
+  // call (not just tools this plugin owns). Switch on toolId to decide
+  // what, if anything, to add; return null/undefined for the rest.
+  getToolContext?(
+    toolId: string,
+    args: Record<string, unknown>,
+    context: PluginMCPContext,
+  ): Promise<string | null | undefined>;
 }
 ```
+
+See [mcp-plugin-system.md](../paca/docs/plugins/mcp-plugin-system.md#contributing-to-any-core-tools-response-gettoolcontext) for the full `getToolContext` contract and examples.
 
 ### `PluginMCPContext`
 
